@@ -4,19 +4,23 @@
 
 Самостоятельный аналитический проект на основе исторических финансовых и операционных результатов X5 Group за 2019–2023 гг. Цель — исследовать динамику бизнеса, прибыльность, денежные потоки и долговую нагрузку, а также создать интерактивную управленческую отчётность.
 
+[Power BI](power-bi/X5_Financial_Dashboard.pbix) · [Jupyter Notebook](notebooks/X5_Financial_Analysis.ipynb) · [SQL](sql/financial_analysis.sql) · [Данные](data/x5_kpi_long.csv)
+
+**Результат:** 7 таблиц Power Query · 22 меры DAX · 10 графиков · 7 KPI-карточек.
+
 ## Интерактивный отчёт Power BI
 
-[Скачать PBIX-файл](X5_Financial_Dashboard.pbix) — для просмотра и редактирования в Power BI Desktop на Windows.
+[Скачать PBIX-файл](power-bi/X5_Financial_Dashboard.pbix) — для просмотра и редактирования в Power BI Desktop на Windows.
 
 ### Financial Overview
 
-![Financial Overview](Overview.png)
+![Financial Overview](screenshots/Overview.png)
 
 Семь KPI-карточек, четыре графика и фильтр года. Карточки обновляются при выборе года, а графики показывают всю историческую динамику.
 
 ### Operational Performance
 
-![Operational Performance](Operational_Performance.png)
+![Operational Performance](screenshots/Operational_Performance.png)
 
 Шесть графиков: средний чек, покупательский трафик, количество магазинов, торговая площадь, чистый долг и Net Debt / EBITDA.
 
@@ -36,7 +40,7 @@
 | Средний чек, ₽ | 384,50 | 488,30 |
 | Покупательский трафик, млн | 5 172,10 | 7 295,79 |
 
-- Выручка увеличилась на 81,4% за пять наблюдаемых годовых периодов; рост в 2023 г. — 20,75% год к году.
+- Выручка увеличилась на 81,4% с 2019 по 2023 год; рост в 2023 г. — 20,75% год к году.
 - Количество магазинов выросло на 50,2%, средний чек — на 27,0%.
 - В 2023 г. EBITDA margin составила 6,83%, чистая рентабельность — 2,87%.
 - Долговая нагрузка снизилась с 1,71x до 0,87x по расчёту модели.
@@ -49,7 +53,7 @@
 - Визуализация динамики выручки, EBITDA, рентабельности и долговой нагрузки в matplotlib.
 - Проверки уникальности ключей, полноты значений, равенства активов сумме капитала и обязательств, совпадения пересчитанных KPI с сохранённой базой.
 
-[Открыть Jupyter Notebook](X5_Financial_Analysis.ipynb) · [SQL-запросы](financial_analysis.sql) · [База SQLite](x5_analysis.db) · [Исходный набор KPI (CSV)](x5_kpi_long.csv) · [Результаты анализа (CSV)](x5_financial_analysis.csv)
+[Открыть Jupyter Notebook](notebooks/X5_Financial_Analysis.ipynb) · [SQL-запросы](sql/financial_analysis.sql) · [База SQLite](data/x5_analysis.db) · [Исходный набор KPI (CSV)](data/x5_kpi_long.csv) · [Результаты анализа (CSV)](data/x5_financial_analysis.csv)
 
 ## Методология и сопоставимость
 
@@ -71,17 +75,15 @@ FCF = операционный денежный поток минус приоб
 
 ```text
 x5-financial-analytics/
-├── README.md
-├── Overview.png
-├── Operational_Performance.png
-├── X5_Financial_Dashboard.pbix
-├── X5_Financial_Analysis.ipynb
-├── financial_analysis.sql
-├── extract_x5.py
-├── x5_analysis.db
-├── x5_kpi_long.csv
-├── x5_financial_analysis.csv
-└── requirements.txt
+├── data/           # SQLite и CSV
+├── notebooks/      # Jupyter Notebook
+├── power-bi/       # PBIX
+├── screenshots/    # Две страницы отчёта
+├── sql/            # SQL-запросы
+├── src/            # Повторное извлечение из Excel
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
 ## Воспроизведение анализа
@@ -95,12 +97,12 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-Открой `X5_Financial_Analysis.ipynb` и выполни Run All. Исходный Excel для этого не требуется: используется сохранённая SQLite-база. Ноутбук подготовлен на основе оригинального рабочего кода и проверен на приложенной базе.
+Открой `notebooks/X5_Financial_Analysis.ipynb` и выполни Run All. Исходный Excel для этого не требуется: используется сохранённая SQLite-база. Ноутбук подготовлен на основе оригинального рабочего кода; исходные расчёты ранее проверены на приложенной базе. Пути настроены относительно папки проекта.
 
 Для повторного извлечения данных из оригинальной книги (если она доступна):
 
 ```bash
-python extract_x5.py /path/to/x5_financial_data.xlsx
+python src/extract_x5.py /path/to/x5_financial_data.xlsx
 ```
 
 Скрипт проверяет год и стандарт учёта и записывает отдельный `data/rebuilt_kpi.csv`; он не перезаписывает опубликованный снимок базы. Повторное извлечение из Excel не проверено, так как исходной книги среди переданных файлов нет.
