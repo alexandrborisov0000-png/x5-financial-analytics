@@ -6,17 +6,17 @@
 
 ## Интерактивный отчёт Power BI
 
-[Скачать PBIX-файл](power-bi/X5_Financial_Dashboard.pbix) — для просмотра и редактирования в Power BI Desktop на Windows.
+[Скачать PBIX-файл](X5_Financial_Dashboard.pbix) — для просмотра и редактирования в Power BI Desktop на Windows.
 
 ### Financial Overview
 
-![Financial Overview](screenshots/Overview.png)
+![Financial Overview](Overview.png)
 
 Семь KPI-карточек, четыре графика и фильтр года. Карточки обновляются при выборе года, а графики показывают всю историческую динамику.
 
 ### Operational Performance
 
-![Operational Performance](screenshots/Operational_Performance.png)
+![Operational Performance](Operational_Performance.png)
 
 Шесть графиков: средний чек, покупательский трафик, количество магазинов, торговая площадь, чистый долг и Net Debt / EBITDA.
 
@@ -49,7 +49,7 @@
 - Визуализация динамики выручки, EBITDA, рентабельности и долговой нагрузки в matplotlib.
 - Проверки уникальности ключей, полноты значений, равенства активов сумме капитала и обязательств, совпадения пересчитанных KPI с сохранённой базой.
 
-[Открыть Jupyter Notebook](notebooks/X5_Financial_Analysis.ipynb) · [SQL-запросы](sql/financial_analysis.sql)
+[Открыть Jupyter Notebook](X5_Financial_Analysis.ipynb) · [SQL-запросы](financial_analysis.sql) · [База SQLite](x5_analysis.db) · [Исходный набор KPI (CSV)](x5_kpi_long.csv) · [Результаты анализа (CSV)](x5_financial_analysis.csv)
 
 ## Методология и сопоставимость
 
@@ -71,14 +71,17 @@ FCF = операционный денежный поток минус приоб
 
 ```text
 x5-financial-analytics/
-├── data/           # SQLite и CSV, экспортированные из сохранённой базы
-├── notebooks/      # воспроизводимый Jupyter Notebook
-├── src/            # скрипт повторного извлечения данных из Excel
-├── sql/            # аналитические SQL-запросы
-├── power-bi/       # отчёт PBIX
-├── screenshots/    # две страницы отчёта
-├── requirements.txt
-└── README.md
+├── README.md
+├── Overview.png
+├── Operational_Performance.png
+├── X5_Financial_Dashboard.pbix
+├── X5_Financial_Analysis.ipynb
+├── financial_analysis.sql
+├── extract_x5.py
+├── x5_analysis.db
+├── x5_kpi_long.csv
+├── x5_financial_analysis.csv
+└── requirements.txt
 ```
 
 ## Воспроизведение анализа
@@ -92,12 +95,12 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-Открой `notebooks/X5_Financial_Analysis.ipynb` и выполни Run All. Исходный Excel для этого не требуется: используется сохранённая SQLite-база. Ноутбук подготовлен на основе оригинального рабочего кода и проверен на приложенной базе.
+Открой `X5_Financial_Analysis.ipynb` и выполни Run All. Исходный Excel для этого не требуется: используется сохранённая SQLite-база. Ноутбук подготовлен на основе оригинального рабочего кода и проверен на приложенной базе.
 
 Для повторного извлечения данных из оригинальной книги (если она доступна):
 
 ```bash
-python src/extract_x5.py /path/to/x5_financial_data.xlsx
+python extract_x5.py /path/to/x5_financial_data.xlsx
 ```
 
 Скрипт проверяет год и стандарт учёта и записывает отдельный `data/rebuilt_kpi.csv`; он не перезаписывает опубликованный снимок базы. Повторное извлечение из Excel не проверено, так как исходной книги среди переданных файлов нет.
